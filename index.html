@@ -4,75 +4,195 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Somar Almsoker | AI Trainer</title>
+
   <style>
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #07111f, #0b1f3a);
-      color: white;
-      text-align: center;
+      background: #07111f;
+      color: #ffffff;
+      direction: rtl;
     }
 
-    .container {
+    .hero {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
+      text-align: center;
       padding: 40px 20px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 159, 28, 0.18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.18), transparent 35%),
+        linear-gradient(135deg, #07111f, #0b1f3a);
+    }
+
+    .card {
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      padding: 50px 35px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 30px;
+      background: rgba(255, 159, 28, 0.15);
+      color: #ffb347;
+      font-size: 15px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 159, 28, 0.35);
     }
 
     h1 {
-      font-size: 42px;
-      margin-bottom: 10px;
+      font-size: 48px;
+      margin: 0 0 15px;
       color: #ff9f1c;
+      letter-spacing: 1px;
     }
 
     h2 {
-      font-size: 24px;
+      font-size: 25px;
       color: #7dd3fc;
       margin-bottom: 25px;
     }
 
     p {
-      max-width: 700px;
+      max-width: 760px;
       margin: 0 auto 25px;
-      line-height: 1.9;
-      font-size: 18px;
+      line-height: 2;
+      font-size: 19px;
+      color: #e5e7eb;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
     }
 
     .button {
       display: inline-block;
       padding: 14px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .primary {
       background: #ff9f1c;
       color: #07111f;
-      text-decoration: none;
-      border-radius: 30px;
-      font-weight: bold;
-      margin-top: 15px;
+    }
+
+    .secondary {
+      border: 1px solid #7dd3fc;
+      color: #7dd3fc;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      opacity: 0.9;
+    }
+
+    .sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .section-box {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .section-box h3 {
+      color: #ffb347;
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .section-box span {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.8;
     }
 
     .footer {
-      margin-top: 50px;
-      font-size: 14px;
+      margin-top: 40px;
       color: #94a3b8;
+      font-size: 15px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 21px;
+      }
+
+      p {
+        font-size: 17px;
+      }
+
+      .card {
+        padding: 35px 22px;
+      }
     }
   </style>
 </head>
+
 <body>
-  <div class="container">
-    <h1>Somar Almsoker</h1>
-    <h2>خبير ومدرب استخدامات الذكاء الاصطناعي</h2>
+  <main class="hero">
+    <div class="card">
+      <div class="tag">Almsoker_AI</div>
 
-    <p>
-      أساعد الأفراد والمدربين وصناع المحتوى على استخدام أدوات الذكاء الاصطناعي
-      وهندسة الأوامر بطريقة عملية، واضحة، ومناسبة للمبتدئين.
-    </p>
+      <h1>Somar Almsoker</h1>
+      <h2>خبير ومدرب استخدامات الذكاء الاصطناعي وهندسة الأوامر</h2>
 
-    <a class="button" href="mailto:somaralmsoker@gmail.com">تواصل معي</a>
+      <p>
+        أساعد الأفراد والمدربين وصناع المحتوى على فهم أدوات الذكاء الاصطناعي
+        واستخدامها بطريقة عملية، واضحة، ومناسبة للمبتدئين، مع التركيز على
+        هندسة الأوامر وصناعة المحتوى الذكي.
+      </p>
 
-    <div class="footer">
-      Almsoker_AI © 2026
+      <div class="buttons">
+        <a class="button primary" href="mailto:somaralmsoker@gmail.com">تواصل معي</a>
+        <a class="button secondary" href="#">دوراتي التدريبية</a>
+      </div>
+
+      <div class="sections">
+        <div class="section-box">
+          <h3>من أنا؟</h3>
+          <span>مدرب في تطبيقات الذكاء الاصطناعي وصناعة المحتوى الرقمي.</span>
+        </div>
+
+        <div class="section-box">
+          <h3>ماذا أقدم؟</h3>
+          <span>تدريب عملي على ChatGPT، Gemini، Canva، Gamma وأدوات المحتوى.</span>
+        </div>
+
+        <div class="section-box">
+          <h3>الدورة الحالية</h3>
+          <span>الذكاء الاصطناعي وهندسة الأوامر — الحزمة التدريبية الاحترافية.</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        Almsoker_AI © 2026
+      </div>
     </div>
-  </div>
+  </main>
 </body>
 </html>
