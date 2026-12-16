@@ -195,6 +195,42 @@
         box-sizing: border-box;
       }
     }
+
+    .card { box-sizing: border-box; width: 100%; }
+    #prompt-lab {
+      margin-top: 40px;
+      padding: clamp(16px, 4vw, 32px);
+      text-align: start;
+      border: 1px solid rgba(125, 211, 252, .28);
+      border-radius: 22px;
+      background: #0b1a2b;
+      scroll-margin-top: 16px;
+      overflow-wrap: anywhere;
+    }
+    #prompt-lab h2 { margin: 0 0 10px; }
+    #prompt-lab h3 { color: #ffb347; margin: 0 0 8px; }
+    #prompt-lab p { max-width: none; margin: 0 0 12px; font-size: 1rem; line-height: 1.75; }
+    #prompt-lab ul { padding-inline-start: 1.25rem; margin: 0; line-height: 1.8; }
+    .lab-notes, .lab-option, .lab-result {
+      padding: 12px; border: 1px solid #425a73; border-radius: 12px; background: #102238;
+    }
+    .lab-notes { margin-block: 16px; }
+    .lab-options { min-width: 0; border: 0; padding: 0; margin: 0 0 12px; }
+    .lab-options legend { padding: 0; font-weight: bold; margin-bottom: 8px; }
+    .lab-option { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; line-height: 1.6; cursor: pointer; }
+    .lab-option input { margin: 0; flex: none; accent-color: #ffb347; }
+    .lab-option:has(input:checked) { border-color: #ffb347; }
+    .lab-submit { font: inherit; font-weight: bold; cursor: pointer; border: 0; }
+    .lab-feedback { margin-block: 14px; color: #ffcf8c; line-height: 1.7; }
+    .lab-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .lab-result p:last-child { margin-bottom: 0 !important; }
+    .lab-lesson { grid-column: 1 / -1; margin: 8px 0 0 !important; }
+    .button:focus-visible, .lab-option:focus-within, #lab-feedback:focus-visible, #prompt-lab:focus-visible {
+      outline: 2px solid #7dd3fc; outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) { .lab-results { grid-template-columns: minmax(0,1fr); } }
+    @media (prefers-reduced-motion: reduce) { .button, .social-buttons a { transition: none; } }
   </style>
 </head>
 
@@ -214,9 +250,55 @@
       </p>
 
       <div class="buttons">
-        <a class="button primary" href="mailto:somaralmsoker@gmail.com">تواصل معي</a>
+        <a class="button primary" href="#prompt-lab">جرّب مختبر الأوامر</a>
+        <a class="button secondary" href="mailto:somaralmsoker@gmail.com">تواصل معي</a>
         <a class="button secondary" href="https://www.facebook.com/almsoker" target="_blank">تابع دوراتي ومنشوراتي</a>
       </div>
+
+
+      <section id="prompt-lab" tabindex="-1" aria-labelledby="lab-title">
+        <h2 id="lab-title">مختبر الأوامر: من ملاحظات اجتماع إلى قائمة مهام</h2>
+        <p>تمرين في دقيقتين، بدون تسجيل دخول. اقرأ الملاحظات واختر الأمر الذي يعطيك نتيجة تقدر تراجعها.</p>
+
+        <div class="lab-notes">
+          <h3>ملاحظات الاجتماع</h3>
+          <ul>
+            <li>اتفق الفريق على تجربة نموذج حجز جديد بدءًا من الأحد لمدة أسبوع.</li>
+            <li>يراجع فريق الاستقبال رسالة تأكيد الحجز. لم يُحدَّد موعد للمراجعة.</li>
+            <li>اقتُرح تمديد دوام الخميس، لكن لم يُعتمد الاقتراح.</li>
+          </ul>
+        </div>
+
+        <form id="lab-form" hidden>
+          <fieldset class="lab-options">
+            <legend>أي أمر تختار؟</legend>
+            <label class="lab-option"><input type="radio" name="prompt" value="general" required> <span><strong>أ:</strong> لخّص الاجتماع وأخبرني ما المطلوب.</span></label>
+            <label class="lab-option"><input type="radio" name="prompt" value="specific"> <span><strong>ب:</strong> حوّل الملاحظات إلى قائمة: المهمة، الحالة، المسؤول، والموعد. افصل القرارات عن المقترحات، واكتب «غير محدد» عندما لا تذكر الملاحظات المسؤول أو الموعد.</span></label>
+          </fieldset>
+          <button class="button primary lab-submit" type="submit" aria-controls="lab-comparison">قارن النتيجتين</button>
+        </form>
+
+        <noscript><p>يمكنك مقارنة النتيجتين التوضيحيتين أدناه.</p></noscript>
+        <div id="lab-comparison">
+          <div id="lab-feedback" class="lab-feedback" tabindex="-1" hidden></div>
+          <div class="lab-results">
+            <article class="lab-result">
+              <h3>أ · نتيجة محتملة للأمر العام</h3>
+              <p>ناقش الفريق تجربة نموذج حجز جديد ومراجعة رسالة التأكيد وتمديد دوام الخميس.</p>
+              <p>الملخّص سهل القراءة، لكنه لا يوضح ما اعتُمد ولا من عليه المتابعة.</p>
+            </article>
+            <article class="lab-result">
+              <h3>ب · نتيجة محتملة للأمر المحدّد</h3>
+              <ul>
+                <li><strong>تجربة نموذج الحجز:</strong> قرار معتمد. المسؤول: غير محدد. الموعد: بدءًا من الأحد لمدة أسبوع.</li>
+                <li><strong>مراجعة رسالة التأكيد:</strong> مهمة. المسؤول: فريق الاستقبال. الموعد: غير محدد.</li>
+                <li><strong>تمديد دوام الخميس:</strong> اقتراح غير معتمد. المسؤول والموعد: غير محددين.</li>
+              </ul>
+            </article>
+            <p class="lab-lesson"><strong>جرّبها في عملك:</strong> حدّد شكل الإجابة، واطلب من الأداة تمييز القرارات عن الاقتراحات بدل أن تملأ الفراغات بالتخمين.</p>
+          </div>
+        </div>
+      </section>
 
       <div class="sections">
         <div class="section-box">
@@ -257,5 +339,25 @@
       </div>
     </div>
   </main>
+
+  <script>
+    (() => {
+      const form = document.getElementById('lab-form');
+      const comparison = document.getElementById('lab-comparison');
+      const feedback = document.getElementById('lab-feedback');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const selected = form.elements.namedItem('prompt').value;
+        feedback.textContent = selected === 'specific'
+          ? 'اختيارك «ب» يعطيك قائمة أوضح للمتابعة. لاحظ كيف بقي اقتراح الخميس خارج القرارات.'
+          : 'اختيارك «أ» مناسب لملخّص سريع. إذا بدك قائمة للمتابعة، لاحظ الفرق مع «ب».';
+        comparison.hidden = false;
+        feedback.hidden = false;
+        feedback.focus();
+      });
+      comparison.hidden = true;
+      form.hidden = false;
+    })();
+  </script>
 </body>
 </html>
